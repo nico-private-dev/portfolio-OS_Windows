@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="">
+  <title>Mon Bureau</title>
+  <script src="./public/libs/calendar/vanilla-calendar-min.js"></script>
+  <link rel="stylesheet" href="./public/css/style.css">
+  <link rel="shortcut icon" href="./public/image/Windows_11.png" type="image/x-icon">
+  <link rel="stylesheet" href="./public/libs/calendar/vanilla-calendar-min.css">
+</head>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+<body>
+  <!-- <div id="loader"></div> -->
+  <div id="overlay"></div>
+
+  <!-- 
+
+██  ██████  ██████  ███    ██ 
+██ ██      ██    ██ ████   ██ 
+██ ██      ██    ██ ██ ██  ██ 
+██ ██      ██    ██ ██  ██ ██ 
+██  ██████  ██████  ██   ████ 
+
+     -->
+  
+    <section>
+      <div>
+        <div class="header-container">
+          <header>
+            <div class="heure p-dark">
+              <div class="heure-exacte" id="heure_exacte_mobile"></div>
+
+            </div>
+            <div class="icon-info">
+              <img class="icon-nav-mobile" id="wifi" src="./public/image/reseau.png" alt="">
+              <img class="icon-nav-mobile" id="batterie" src="./public/image/wifi.png" alt="">
+              <img class="icon-nav-mobile" id="reseau" src="./public/image/batterie.png" alt="">
+            </div>
+
+          </header>
+        </div>
+
+        <div class="container-icon">
+          <div class="icon">
+            <div class="hover-icon"><button id="openButton" class="openButton">
+                <img class="img-icon" src="./public/image/ps.png" alt="">
+                <img src="./public/image/ps-mobile.png" alt="" class="img-icon-mobile">
+              </button>
+              <p class="p-dark">Photoshop</p>
+            </div>
+            <div class="hover-icon"><button id="openButton" class="openButton">
+                <img class="img-icon" src="./public/image/logo_illustrator.png" alt="">
+                <img src="./public/image/illustrator-mobile.png" alt="" class="img-icon-mobile">
+              </button>
+              <p class="p-dark">Illustrator</p>
+
+            </div>
+            <div class="hover-icon"><button id="openButton" class="openButton">
+                <img class="img-icon" src="./public/image/Adobe_InDesign_CC_icon.svg.png" alt="">
+                <img src="./public/image/indesign-mobile.png" alt="" class="img-icon-mobile">
+              </button>
+              <p class="p-dark">Indesign</p>
+
+            </div>
+            <div class="hover-icon"><button id="openButton" class="openButton">
+                <img class="img-icon" src="./public/image/logo_adobe_xd.png" alt="">
+                <img src="./public/image/adobe_xd-mobile.png" alt="" class="img-icon-mobile">
+              </button>
+              <p class="p-dark">Adobe xd</p>
+
+            </div>
+            <div class="hover-icon"><button id="openButton" class="openButton">
+                <img class="img-icon" src="./public/image/logo_after_effect.png" alt="">
+                <img src="./public/image/ae-mobile.png" alt="" class="img-icon-mobile">
+              </button>
+              <p class="p-dark">Ae</p>
+
+            </div>
+            <div class="hover-icon"><button id="openButton" class="openButton">
+                <img class="img-icon" src="./public/image/logo_premier_pro.png" alt="">
+                <img src="./public/image/pp-mobile.png" alt="" class="img-icon-mobile">
+
+              </button>
+              <p class="p-dark">Pr</p>
+            </div>
+            <div class="hover-icon"><button id="openButton" class="openButton">
+                <img class="img-icon" src="./public/image/Visual_Studio_Code_1.35_icon.svg.png" alt="">
+                <img src="./public/image/vs_code-mobile.png" alt="" class="img-icon-mobile">
+
+              </button>
+              <p class="p-dark">Vs code</p>
+            </div>
+            <div class="hover-icon"><button id="openButton" class="openButton" onclick="ouvrirFenetre();">
+                <img class="img-icon" src="./public/image/icon_chrome.png" alt="">
+                <img src="./public/image/chrome-mobile.png" alt="" class="img-icon-mobile">
+
+              </button>
+              <p class="p-dark">Google</p>
+            </div>
+            <div class="center">
+              <div class="hover-icon"><button id="openButton" class="openButton">
+                  <img class="img-icon" src="./public/image/icon_insta.png" alt="">
+                  <!-- <img src="./image/logo_illustrator.png" alt="" class="img-icon-mobile"> -->
+                </button>
+                <p class="dernier-p">Profil</p>
+              </div>
+            </div>
+
+            <!-- <div class="hover-icon"><button id="openButton" class="openButton"><img class="img-icon" src="./image/ps.png"
+                  alt="">
+                <p>gmail</p>
+              </button>
+            </div> -->
+
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+
+
+    <!-- 
+
+        
+███████ ███████ ███    ██ ███████ ████████ ██████  ███████ 
+██      ██      ████   ██ ██         ██    ██   ██ ██      
+█████   █████   ██ ██  ██ █████      ██    ██████  █████   
+██      ██      ██  ██ ██ ██         ██    ██   ██ ██      
+██      ███████ ██   ████ ███████    ██    ██   ██ ███████ 
+                                                           
+                                                           
+
+     -->
+
+
+
+
+    <!--  
+
+██████  ██   ██  ██████  ████████  ██████  ███████ ██   ██  ██████  ██████  
+██   ██ ██   ██ ██    ██    ██    ██    ██ ██      ██   ██ ██    ██ ██   ██ 
+██████  ███████ ██    ██    ██    ██    ██ ███████ ███████ ██    ██ ██████  
+██      ██   ██ ██    ██    ██    ██    ██      ██ ██   ██ ██    ██ ██      
+██      ██   ██  ██████     ██     ██████  ███████ ██   ██  ██████  ██      
+                                                                                              
+
+      -->
+
+
+    <div id="myWindow" class="window">
+      <div class="window-content">
+        <div class="title">
+          <span class="icon-header-fenetre"><img src="./public/image/ps.png" alt=""></span>
+          <div class="container-param">
+            <div class="button-size">
+              <button id="fullscreenButton" class="fullscreenButton">
+                <div class="fullscreen-icon"></div>
+              </button>
+            </div>
+            <div class="button-croix">
+              <button id="closeButton" class="closeButton">
+                <div class="cross"></div>
+              </button>
+
+            </div>
+          </div>
+
+
+        </div>
+        <div class="content">
+          <div class="sidebar-left">
+            <ul>
+              <li class="navbar"><a href="#prod1">Néptune</a></li>
+              <li class="navbar"><a href="#prod2">Freeze x Alpha</a></li>
+              <li class="navbar"><a href="#prod3">Papa Schtroumph</a></li>
+              <li class="navbar"><a href="#prod4">Space Attack</a></li>
+              <li class="navbar"><a href="#prod19">César</a></li>
+            </ul>
+          </div>
+          <div class="production">
+            <div id="prod1" class="prod">
+              <h2 class="title-prod">Néptune</h2>
+              <img src="./public/image/projet/photoshop/tableau.jpg" alt="">
+            </div>
+            <div id="prod2" class="prod">
+              <h2 class="title-prod">Freeze x Alpha</h2>
+              <img src="./public/image/projet/photoshop/freeze_alpha.jpg" alt="">
+            </div>
+            <div id="prod3" class="prod">
+              <h2 class="title-prod">Papa schtroumph</h2>
+              <img src="./public/image/projet/photoshop/papa_schtroumph.jpg" alt="">
+            </div>
+            <div id="prod4" class="prod">
+              <h2 class="title-prod">Space attack</h2>
+              <img src="./public/image/projet/photoshop/space_attack.jpg" alt="">
+            </div>
+            <div id="prod19" class="prod">
+              <h2 class="title-prod">César</h2>
+              <img src="./public/image/projet/photoshop/cesar.jpg" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="resize-handle"></div>
+    </div>
+
+
+
+    <!-- 
+
+██ ██      ██      ██    ██ ███████ ████████ ██████   █████  ████████  ██████  ██████  
+██ ██      ██      ██    ██ ██         ██    ██   ██ ██   ██    ██    ██    ██ ██   ██ 
+██ ██      ██      ██    ██ ███████    ██    ██████  ███████    ██    ██    ██ ██████  
+██ ██      ██      ██    ██      ██    ██    ██   ██ ██   ██    ██    ██    ██ ██   ██ 
+██ ███████ ███████  ██████  ███████    ██    ██   ██ ██   ██    ██     ██████  ██   ██ 
+
+ -->
+
+    <div id="myWindow" class="window">
+      <div class="window-content">
+        <div class="title">
+          <span class="icon-header-fenetre"><img src="./public/image/logo_illustrator.png" alt=""></span>
+          <div class="container-param">
+            <div class="button-size">
+              <button id="fullscreenButton" class="fullscreenButton">
+                <div class="fullscreen-icon"></div>
+              </button>
+            </div>
+            <div class="button-croix">
+              <button id="closeButton" class="closeButton">
+                <div class="cross"></div>
+              </button>
+
+            </div>
+          </div>
+
+
+        </div>
+        <div class="content">
+          <div class="sidebar-left">
+            <ul>
+              <li class="navbar"><a href="#prod5">Barber</a></li>
+              <li class="navbar"><a href="#prod6">Nobo</a></li>
+              <li class="navbar"><a href="#prod7">carte visite perso</a></li>
+              <li class="navbar"><a href="#prod8">carte de noël</a></li>
+              <li class="navbar"><a href="#prod18">carte visite sneaks</a></li>
+            </ul>
+          </div>
+          <div class="production">
+            <div id="prod5" class="prod">
+              <h2 class="title-prod">Barber</h2>
+              <img src="./public/image/projet/illustrator/carte_visite_barber.jpg" alt="">
+            </div>
+            <div id="prod6" class="prod">
+              <h2 class="title-prod">Nobo</h2>
+              <img src="./public/image/projet/illustrator/carte_visite_nobo.jpg" alt="">
+            </div>
+            <div id="prod7" class="prod">
+              <h2 class="title-prod">carte visite perso</h2>
+              <img src="./public/image/projet/illustrator/carte_visite_perso.jpg" alt="">
+            </div>
+            <div id="prod8" class="prod">
+              <h2 class="title-prod">carte de noël</h2>
+              <img src="./public/image/projet/illustrator/carte_noel.jpg" alt="">
+            </div>
+            <div id="prod18" class="prod">
+              <h2 class="title-prod">carte visite sneaks</h2>
+              <img src="./public/image/projet/illustrator/carte_visite_sneaks.jpg" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="resize-handle"></div>
+    </div>
+
+
+
+    <!-- 
+
+██ ███    ██ ██████  ███████ ███████ ██  ██████  ███    ██ 
+██ ████   ██ ██   ██ ██      ██      ██ ██       ████   ██ 
+██ ██ ██  ██ ██   ██ █████   ███████ ██ ██   ███ ██ ██  ██ 
+██ ██  ██ ██ ██   ██ ██           ██ ██ ██    ██ ██  ██ ██ 
+██ ██   ████ ██████  ███████ ███████ ██  ██████  ██   ████ 
+                                                          
+ -->
+
+    <div id="myWindow" class="window">
+      <div class="window-content">
+        <div class="title">
+          <span class="icon-header-fenetre"><img src="./public/image/Adobe_InDesign_CC_icon.svg.png" alt=""></span>
+          <div class="container-param">
+            <div class="button-size">
+              <button id="fullscreenButton" class="fullscreenButton">
+                <div class="fullscreen-icon"></div>
+              </button>
+            </div>
+            <div class="button-croix">
+              <button id="closeButton" class="closeButton">
+                <div class="cross"></div>
+              </button>
+
+            </div>
+          </div>
+
+
+        </div>
+        <div class="content">
+          <div class="sidebar-left">
+            <ul>
+              <li class="navbar"><a href="#prod9">Manifestion</a></li>
+              <li class="navbar"><a href="#prod10">Cahier des charges</a></li>
+            </ul>
+          </div>
+          <div class="production">
+            <div id="prod9" class="prod">
+              <h2 class="title-prod">Manifestation</h2>
+              <img src="./public/image/projet/indesign/mockup_affiche_mannifestation.jpg" alt="">
+            </div>
+            <div id="prod10" class="prod">
+              <h2 class="title-prod">Cahier des charges</h2>
+              <img src="./public/image/projet/indesign/mockup_cahier_des_charges.jpg" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="resize-handle"></div>
+    </div>
+
+
+
+
+    <!-- 
+ █████  ██████   ██████  ██████  ███████     ██   ██ ██████  
+██   ██ ██   ██ ██    ██ ██   ██ ██           ██ ██  ██   ██ 
+███████ ██   ██ ██    ██ ██████  █████         ███   ██   ██ 
+██   ██ ██   ██ ██    ██ ██   ██ ██           ██ ██  ██   ██ 
+██   ██ ██████   ██████  ██████  ███████     ██   ██ ██████  
+                                                            
+ -->
+
+    <div id="myWindow" class="window">
+      <div class="window-content">
+        <div class="title">
+          <span class="icon-header-fenetre"><img src="./public/image/logo_adobe_xd.png" alt=""></span>
+          <div class="container-param">
+            <div class="button-size">
+              <button id="fullscreenButton" class="fullscreenButton">
+                <div class="fullscreen-icon"></div>
+              </button>
+            </div>
+            <div class="button-croix">
+              <button id="closeButton" class="closeButton">
+                <div class="cross"></div>
+              </button>
+
+            </div>
+          </div>
+
+
+        </div>
+        <div class="content">
+          <div class="sidebar-left">
+            <ul>
+              <li class="navbar"><a href="#prod11">Portfolio</a></li>
+              <li class="navbar"><a href="#prod12">Sneaks</a></li>
+            </ul>
+          </div>
+          <div class="production">
+            <div id="prod11" class="prod">
+              <h2 class="title-prod">Maquette portfolio</h2>
+              <img src="./public/image/projet/xd/maquette_portfolio.jpg" alt="">
+            </div>
+            <div id="prod12" class="prod">
+              <h2 class="title-prod">Maquette sneaks</h2>
+              <img src="./public/image/projet/xd/maquette_sneaks.jpg" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="resize-handle"></div>
+    </div>
+
+
+    <!-- 
+
+ █████  ███████ ████████ ███████ ██████      ███████ ███████ ███████ ███████  ██████ ████████ ███████ 
+██   ██ ██         ██    ██      ██   ██     ██      ██      ██      ██      ██         ██    ██      
+███████ █████      ██    █████   ██████      █████   █████   █████   █████   ██         ██    ███████ 
+██   ██ ██         ██    ██      ██   ██     ██      ██      ██      ██      ██         ██         ██ 
+██   ██ ██         ██    ███████ ██   ██     ███████ ██      ██      ███████  ██████    ██    ███████ 
+                                                                                          
+ -->
+
+    <div id="myWindow" class="window">
+      <div class="window-content">
+        <div class="title">
+          <span class="icon-header-fenetre"><img src="./public/image/logo_after_effect.png" alt=""></span>
+          <div class="container-param">
+            <div class="button-size">
+              <button id="fullscreenButton" class="fullscreenButton">
+                <div class="fullscreen-icon"></div>
+              </button>
+            </div>
+            <div class="button-croix">
+              <button id="closeButton" class="closeButton">
+                <div class="cross"></div>
+              </button>
+            </div>
+          </div>
+
+
+        </div>
+        <div class="content">
+          <div class="sidebar-left">
+            <ul>
+              <li class="navbar"><a href="#prod13">evaluation finale</a></li>
+            </ul>
+          </div>
+          <div class="production">
+            <div id="prod13" class="prod">
+              <h2 class="title-prod">Cycle de vie d'une fleur</h2>
+              <video src="./public/vidéo/animation_eval_nf_2.mp4" alt="" autoplay loop controls>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="resize-handle"></div>
+    </div>
+
+
+
+    <!-- 
+
+██████  ██████  ███████ ███    ███ ██ ███████ ██████      ██████  ██████   ██████  
+██   ██ ██   ██ ██      ████  ████ ██ ██      ██   ██     ██   ██ ██   ██ ██    ██ 
+██████  ██████  █████   ██ ████ ██ ██ █████   ██████      ██████  ██████  ██    ██ 
+██      ██   ██ ██      ██  ██  ██ ██ ██      ██   ██     ██      ██   ██ ██    ██ 
+██      ██   ██ ███████ ██      ██ ██ ███████ ██   ██     ██      ██   ██  ██████  
+                                                                                   
+ -->
+
+    <div id="myWindow" class="window">
+      <div class="window-content">
+        <div class="title">
+          <span class="icon-header-fenetre"><img src="./public/image/logo_premier_pro.png" alt=""></span>
+          <div class="container-param">
+            <div class="button-size">
+              <button id="fullscreenButton" class="fullscreenButton">
+                <div class="fullscreen-icon"></div>
+              </button>
+            </div>
+            <div class="button-croix">
+              <button id="closeButton" class="closeButton">
+                <div class="cross"></div>
+              </button>
+
+            </div>
+          </div>
+
+
+        </div>
+        <div class="content">
+          <div class="sidebar-left">
+            <ul>
+              <li class="navbar"><a href="#prod14">evaluation certifiante</a></li>
+            </ul>
+          </div>
+          <div class="production">
+            <div id="prod14" class="prod">
+              <h2 class="title-prod">Retour vers le présent</h2>
+              <video src="./public/vidéo/retour-vers-le-present.mp4" alt="" controls>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="resize-handle"></div>
+    </div>
+
+
+    <!-- 
+
+██    ██ ███████      ██████  ██████  ██████  ███████ 
+██    ██ ██          ██      ██    ██ ██   ██ ██      
+██    ██ ███████     ██      ██    ██ ██   ██ █████   
+ ██  ██       ██     ██      ██    ██ ██   ██ ██      
+  ████   ███████      ██████  ██████  ██████  ███████ 
+                                                      
+ -->
+
+
+    <div id="myWindow" class="window">
+      <div class="window-content">
+        <div class="title">
+          <span class="icon-header-fenetre"><img src="./public/image/Visual_Studio_Code_1.35_icon.svg.png"
+              alt=""></span>
+          <div class="container-param">
+            <div class="button-size">
+              <button id="fullscreenButton" class="fullscreenButton">
+                <div class="fullscreen-icon"></div>
+              </button>
+            </div>
+            <div class="button-croix">
+              <button id="closeButton" class="closeButton">
+                <div class="cross"></div>
+              </button>
+
+            </div>
+          </div>
+
+
+        </div>
+        <div class="content">
+          <div class="sidebar-left">
+            <ul>
+              <li class="navbar"><a href="#prod15">portfolio perso</a></li>
+              <li class="navbar"><a href="#prod16">Sneaks</a></li>
+              <li class="navbar"><a href="#prod17">portfolio gwen</a></li>
+            </ul>
+          </div>
+          <div class="production">
+            <div id="prod15" class="prod">
+              <h2 class="title-prod">Porfolio perso</h2>
+              <a href="http://nicolas-forget.fr"><img src="./public/image/projet/vs_code/portfolio_perso.jpg"
+                  alt=""></a>
+            </div>
+            <div id="prod16" class="prod">
+              <h2 class="title-prod">Sneaks</h2>
+              <a href="http://maquette-sneaks.nicolas-forget.fr/"><img
+                  src="./public/image/projet/vs_code/mockup_sneaks.jpg" alt=""></a>
+            </div>
+            <div id="prod17" class="prod">
+              <h2 class="title-prod">Portfolio gwen</h2>
+              <a href="http://www.gwencueff.nicolas-forget.fr/"><img src="./public/image/portfolio_pista.jpg"
+                  alt=""></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="resize-handle"></div>
+    </div>
+
+    <!-- 
+
+ ██████   ██████   ██████   ██████  ██      ███████ 
+██       ██    ██ ██    ██ ██       ██      ██      
+██   ███ ██    ██ ██    ██ ██   ███ ██      █████   
+██    ██ ██    ██ ██    ██ ██    ██ ██      ██      
+ ██████   ██████   ██████   ██████  ███████ ███████ 
+                                                    
+                                                    
+
+ -->
+
+    <div id="myWindow" class="window">
+      <div class="window-content">
+        <div class="title">
+          <div class="container-param">
+            <div class="button-size">
+              <button id="fullscreenButton" class="fullscreenButton">
+                <div class="fullscreen-icon"></div>
+              </button>
+            </div>
+            <div class="button-croix">
+              <button id="closeButton" class="closeButton">
+                <div class="cross"></div>
+              </button>
+
+            </div>
+          </div>
+
+
+        </div>
+        <div class="iframe">
+          <div>
+            <img src="./public/image/logo_google-search.png" alt="">
+          </div>
+          <form method="get" action="https://www.google.com/search">
+            <input type="text" class="barre-recherche" name="q" />
+            <input type="hidden" name="key" value="AIzaSyCeL2sTDvXVXYmnOtD0jpBNKI3vNzcF_MY" />
+            <input type="submit" value="Rechercher" />
+          </form>
+        </div>
+      </div>
+      <div class="resize-handle"></div>
+    </div>
+
+    <!-- 
+
+██████  ██████   ██████  ███████ ██ ██      
+██   ██ ██   ██ ██    ██ ██      ██ ██      
+██████  ██████  ██    ██ █████   ██ ██      
+██      ██   ██ ██    ██ ██      ██ ██      
+██      ██   ██  ██████  ██      ██ ███████ 
+                                            
+                                            
+
+ -->
+
+    <div id="myWindow" class="window">
+      <div class="window-content">
+        <div class="title">
+          <span class="icon-header-fenetre"><img src="./public/image/icon_insta.png" alt=""></span>
+          <div class="container-param">
+            <div class="button-size">
+              <button id="fullscreenButton" class="fullscreenButton">
+                <div class="fullscreen-icon"></div>
+              </button>
+            </div>
+            <div class="button-croix">
+              <button id="closeButton" class="closeButton">
+                <div class="cross"></div>
+              </button>
+
+            </div>
+          </div>
+
+
+        </div>
+        <div class="content">
+          <div style="display: flex; justify-content: center; width: 100%;">
+            <div class="content-insta">
+              <div class="profil">
+                <div class="header-pdp">
+                  <div class="pdp">
+                    <img src="./public/image/pdp.JPG" alt="">
+                  </div>
+                  <div class="element">
+                    <h2>nicolooo_frgt</h2>
+                    <div>
+                      <div>
+                        <p class="p-dark">320</p>
+                        <p class="p-dark">Publications</p>
+                      </div>
+                      <div>
+                        <p class="p-dark">320</p>
+                        <p class="p-dark">Followers</p>
+                      </div>
+                      <div>
+                        <p class="p-dark">320</p>
+                        <p class="p-dark">Suivi(e)s</p>
+                      </div>
+                    </div>
+                    <div class="bio">
+                      <h3 class="p-dark">nicolas</h3>
+                      <p class="p-dark">👨‍🎓 Webdesign 1ère année au FIM CCI de Saint-Lô</p>
+                      <p class="p-dark">🚀 Auto-entrepreneur, freelance dans la réalisation de site</p>
+                      <p class="p-dark">🏋️‍♂️ Passionée de sport et de programmation 💻</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="info-perso">
+                  <div>
+                    <button>
+                      <a href="./public/image/cv-nicolas-forget.pdf" target="_blank">télecharger le cv</a>
+                    </button>
+                  </div>
+                  <div>
+                    <button>
+                      <a href="mailto:nforget82@gmail.com">Envoyer un mail</a>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="publication">
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="resize-handle"></div>
+    </div>
+  
+  <!-- 
+
+███████  ██████   ██████  ████████ ███████ ██████      ███    ███  ██████  ██████  ██ ██      ███████ 
+██      ██    ██ ██    ██    ██    ██      ██   ██     ████  ████ ██    ██ ██   ██ ██ ██      ██      
+█████   ██    ██ ██    ██    ██    █████   ██████      ██ ████ ██ ██    ██ ██████  ██ ██      █████   
+██      ██    ██ ██    ██    ██    ██      ██   ██     ██  ██  ██ ██    ██ ██   ██ ██ ██      ██      
+██       ██████   ██████     ██    ███████ ██   ██     ██      ██  ██████  ██████  ██ ███████ ███████ 
+                                                                                                      
+                                                                                                      
+
+ -->
+
+
+  <div id="myWindow" class="window1">
+    <div class="window-content">
+      <div class="title">
+        <span class="icon-header-fenetre"><img src="./public/image/Visual_Studio_Code_1.35_icon.svg.png" alt=""></span>
+        <div class="container-param">
+          <div class="button-size">
+            <button id="fullscreenButton" class="fullscreenButton">
+              <div class="fullscreen-icon"></div>
+            </button>
+          </div>
+          <div class="button-croix">
+            <button id="closeButton" class="closeButton1">
+              <div class="cross"></div>
+            </button>
+
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <form action="" method="post">
+          <div class="formulaire-contact">
+            <h2 class="title-contact">formulaire de contact</h2>
+            <div class="content-lastname">
+              <label class="p-dark" for="">Nom</label>
+              <input type="text" name="lastname" id="" placeholder="ex: Vernier">
+            </div>
+            <div class="content-firstname">
+              <label class="p-dark" for="">Prénom</label>
+              <input type="text" name="firstname" id="" placeholder="ex: Thomas">
+            </div>
+            <div class="content-email">
+              <label class="p-dark" for="">E-mail</label>
+              <input type="email" name="email" id="" placeholder="contact@gmail.com">
+            </div>
+            <div class="content-message">
+              <label class="p-dark" for="">Message</label>
+              <textarea name="content" id="content" cols="30" rows="10" placeholder="Votre message"></textarea>
+            </div>
+            <div class="envoyer">
+              <button type="submit">Envoyer</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="resize-handle"></div>
+  </div>
+
+
+
+  <div id="myWindow" class="window1">
+    <div class="window-content">
+      <div class="title">
+        <span class="icon-header-fenetre"><img src="./public/image/icon_insta.png" alt=""></span>
+        <div class="container-param">
+          <div class="button-size">
+            <button id="fullscreenButton" class="fullscreenButton">
+              <div class="fullscreen-icon"></div>
+            </button>
+          </div>
+          <div class="button-croix">
+            <button id="closeButton" class="closeButton1">
+              <div class="cross"></div>
+            </button>
+
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <div style="display: flex; justify-content: center;">
+          <div class="content-insta">
+            <div class="header-sticky">
+              <h2 class="insta-name p-dark">nicolooo_frgt</h2>
+            </div>
+            <div class="profil">
+              <div class="header-pdp">
+                <div class="pdp">
+                  <img src="./public/image/pdp.JPG" alt="">
+                </div>
+                <div class="element">
+                  <div>
+                    <div>
+                      <p class="p-dark">320</p>
+                      <p class="p-dark">Publications</p>
+                    </div>
+                    <div>
+                      <p class="p-dark">320</p>
+                      <p class="p-dark">Followers</p>
+                    </div>
+                    <div>
+                      <p class="p-dark">320</p>
+                      <p class="p-dark">Suivi(e)s</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="bio">
+                <h3 class="p-dark">nicolas</h3>
+                <p class="p-dark">👨‍🎓 Webdesign 1ère année au FIM CCI de Saint-Lô</p>
+                <p class="p-dark">🚀 Auto-entrepreneur, freelance dans la réalisation de site</p>
+                <p class="p-dark">🏋️‍♂️ Passionée de sport et de programmation 💻</p>
+              </div>
+              <div class="info-perso">
+                <div>
+                  <button>
+                    <a href="./public/image/cv-nicolas-forget.pdf" target="_blank">télecharger le cv</a>
+                  </button>
+                </div>
+                <div>
+                  <button>
+                    <a href="mailto:nforget82@gmail.com">Envoyer un mail</a>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="publication">
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+    <div class="resize-handle"></div>
+  </div>
+
+
+  <!-- <div id="myWindow" class="window">
+    <div class="window-content">
+      <div class="title">
+        <h2>Photoshop</h2>
+        <div class="button-croix">
+          <button id="closeButton" class="closeButton">Fermer</button>
+
+        </div>
+
+      </div>
+      <p>
+
+        coucou les gars
+      </p>
+    </div>
+    <div class="resize-handle"></div>
+  </div> -->
+
+
+  <!-- 
+
+███████  ██████   ██████  ████████ ███████ ██████  
+██      ██    ██ ██    ██    ██    ██      ██   ██ 
+█████   ██    ██ ██    ██    ██    █████   ██████  
+██      ██    ██ ██    ██    ██    ██      ██   ██ 
+██       ██████   ██████     ██    ███████ ██   ██ 
+                                                   
+   -->
+
+
+  <footer>
+
+    <div class="footer-desktop">
+      <div class="container-calendar">
+        <div style="position: relative;">
+          <div id="myCalendar" class="vanilla-calendar"></div>
+        </div>
+        <button id="btn-calendar">
+
+        </button>
+      </div>
+      <div class="date-heure">
+        <div class="heure heure-exacte-desktop" id="heure_exacte_desktop"></div>
+        <div id="date"></div>
+      </div>
+      <div>
+
+        <div class="container-icon-footer">
+          <div class="meteo">
+            <div class="icon-meteo">
+              <div id="icon-meteo"></div>
+            </div>
+            <div class="temperature">
+              <div id="temperatureDiv"></div>
+              <p class="city">Paris</p>
+            </div>
+          </div>
+          <div class="icon-footer popup">
+            <div id="popup" class="param-popup">
+              <h4>paramètres</h4>
+              <div class="luminosite">
+                <div class="icon-luminosite">
+                  <img src="./public/image/lightmode.png" alt="">
+                </div>
+                <div class="jauge">
+                  <input type="range" id="rangeInput" min="0" max="100" step="1" onchange="changeBrightness(this.value)"
+                    name="jauge">
+                </div>
+              </div>
+              <div class="luminosite">
+                <div class="icon-luminosite">
+                  <img src="./public/image/son.png" alt="">
+                </div>
+                <div class="jauge">
+                  <input type="range" id="volumeInput" min="0" max="100" step="1" onchange="changeVolume(this.value)"
+                    name="son">
+                </div>
+              </div>
+              <div class="darkmode-desktop">
+                <div class="icon-darkmode">
+                  <p class="moon" id="moon">🌙</p>
+
+                </div>
+                <button id="toggleButton" onclick="toggleMode()">
+                  <div id="toggleSwitch"></div>
+                </button>
+                <div class="icon-darkmode">
+                  <p class="sun" id="sun">🌞</p>
+                </div>
+              </div>
+            </div>
+            <button id="param" class="icon-windows" onclick="togglePopup()"><img
+                src="./public/image/Windows_11.png"></button>
+          </div>
+          <div class="search-bar">
+            <input type="text" placeholder="Recherche">
+          </div>
+          <div class="icon-footer">
+            <button class="openButton1"><img src="./public/image/ps.png" alt=""></button>
+          </div>
+          <div class="icon-footer">
+            <button class="openButton1"><img src="./public/image/logo_illustrator.png" alt=""></button>
+          </div>
+          <div class="icon-footer">
+            <button class="openButton1"><img src="./public/image/Adobe_InDesign_CC_icon.svg.png" alt=""></button>
+          </div>
+          <div class="icon-footer">
+            <button class="openButton1"><img src="./public/image/logo_adobe_xd.png" alt=""></button>
+          </div>
+          <div class="icon-footer">
+            <button class="openButton1"><img src="./public/image/logo_after_effect.png" alt=""></button>
+          </div>
+          <div class="icon-footer">
+            <button class="openButton1"><img src="./public/image/logo_premier_pro.png" alt=""></button>
+          </div>
+          <div class="icon-footer">
+            <button class="openButton1"><img src="./public/image/Visual_Studio_Code_1.35_icon.svg.png" alt=""></button>
+          </div>
+          <div class="icon-footer">
+            <button class="openButton1"><img src="./public/image/icon_chrome.png" alt=""></button>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+
+    <div class="footer-mobile">
+      <div class="container-icon-mobile">
+        <div class="icon-mobile">
+          <button class="openButton2">
+            <img src="./public/image/message.png" alt="">
+
+          </button>
+        </div>
+        <div class="icon-mobile">
+          <button class="openButton2 insta">
+            <img src="./public/image/277-2773517_instagram-png-white.png" width="50px" alt="">
+
+          </button>
+        </div>
+        <div class="icon-mobile">
+          <button class="openButton2" id="toggleDarkMode">
+            <img id="imgMode" src="./public/image/darkmode.png" alt="">
+
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+  </footer>
+
+  <script src="./public/js/tools.js"></script>
+
+</body>
+
+</html>
